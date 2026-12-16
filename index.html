@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브 재생목록 90도 회전 플레이어</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    }
+
+    .rotate-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vh;
+      height: 100vw;
+      transform: translate(-50%, -50%) rotate(90deg);
+      background-color: #000;
+      z-index: 1;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    #start-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 9999;
+      cursor: pointer;
+      padding: 20px;
+    }
+    #start-overlay.hidden {
+      display: none !important;
+    }
+    #start-overlay .msg {
+      transform: rotate(90deg);
+      font-size: 20px;
+      line-height: 1.6;
+      pointer-events: none;
+    }
+    #start-overlay .sub {
+      font-size: 14px;
+      color: #bbb;
+      margin-top: 8px;
+    }
+
+    #fs-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      z-index: 50;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rotate-box">
+    <iframe
+      id="yt-player"
+      src="https://www.youtube.com/embed/videoseries?list=PL_-r3L1tvWX8L9zunzOAsjNRmuGVPpq-i&autoplay=1&mute=1&loop=1&playlist=PL_-r3L1tvWX8L9zunzOAsjNRmuGVPpq-i&rel=0&playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div id="start-overlay" role="button" tabindex="0">
+    <div class="msg">
+      화면을 한 번 클릭하면 전체화면으로 전환됩니다
+      <div class="sub">(소리가 필요하면 플레이어 왼쪽 아래 스피커 아이콘을 눌러 켜주세요)</div>
+    </div>
+  </div>
+
+  <button id="fs-btn" type="button">전체화면 전환</button>
+
+  <script>
+    const overlay = document.getElementById("start-overlay");
+    const fsBtn = document.getElementById("fs-btn");
+
+    function dismissOverlayAndFullscreen() {
+      // 1. 전체화면 시도와 무관하게 안내 문구를 먼저 확실히 숨김
+      overlay.classList.add("hidden");
+
+      const elem = document.documentElement;
+      const reqFs = elem.requestFullscreen || elem.webkitRequestFullscreen || elem.msRequestFullscreen;
+      if (!document.fullscreenElement && reqFs) {
+        try {
+          const result = reqFs.call(elem);
+          if (result && typeof result.catch === "function") {
+            result.catch(() => {});
+          }
+        } catch (e) {}
+      }
+    }
+
+    overlay.addEventListener("pointerdown", dismissOverlayAndFullscreen);
+    overlay.addEventListener("click", dismissOverlayAndFullscreen);
+    overlay.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        dismissOverlayAndFullscreen();
+      }
+    });
+
+    fsBtn.addEventListener("click", () => {
+      const elem = document.documentElement;
+      const reqFs = elem.requestFullscreen || elem.webkitRequestFullscreen || elem.msRequestFullscreen;
+      if (!document.fullscreenElement && reqFs) {
+        try {
+          const result = reqFs.call(elem);
+          if (result && typeof result.catch === "function") {
+            result.catch(() => {});
+          }
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      fsBtn.style.display = document.fullscreenElement ? "none" : "block";
+    });
+  </script>
+</body>
+</html>
