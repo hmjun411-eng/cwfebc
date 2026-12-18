@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>유튜브 재생목록 270도 회전 플레이어</title>
+  <title>유튜브 재생목록 플레이어</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
@@ -14,14 +14,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
     }
 
-    /* 가로 화면을 270도 회전시켜 세로 화면에 맞춤 */
-    .rotate-box {
+    .player-box {
       position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 100vh;
-      height: 100vw;
-      transform: translate(-50%, -50%) rotate(270deg);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       background-color: #000;
       z-index: 1;
     }
@@ -32,7 +29,6 @@
       border: none;
     }
 
-    /* 첫 클릭 전체화면 전환 안내 */
     #start-overlay {
       position: fixed;
       inset: 0;
@@ -50,7 +46,6 @@
       display: none !important;
     }
     #start-overlay .msg {
-      transform: rotate(270deg);
       font-size: 20px;
       line-height: 1.6;
       pointer-events: none;
@@ -61,7 +56,6 @@
       margin-top: 8px;
     }
 
-    /* 전체화면 해제 시 재진입용 버튼 */
     #fs-btn {
       position: fixed;
       right: 16px;
@@ -80,7 +74,7 @@
 </head>
 <body>
 
-  <div class="rotate-box">
+  <div class="player-box">
     <iframe
       id="yt-player"
       src="https://www.youtube.com/embed/videoseries?list=PL_-r3L1tvWX8L9zunzOAsjNRmuGVPpq-i&autoplay=1&mute=1&loop=1&playlist=PL_-r3L1tvWX8L9zunzOAsjNRmuGVPpq-i&rel=0&playsinline=1"
